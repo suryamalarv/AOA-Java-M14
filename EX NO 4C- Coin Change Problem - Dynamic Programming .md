@@ -1,27 +1,35 @@
 
 
-# EX 4C Coin Change Problem - Dynamic Programming.
+# EX 4D Longest Common SubSequence - Dynamic Programming.
 # DATE : 14-12-26
 ## AIM:
 To write a Java program to for given constraints.
-You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money.
+Given two strings text1 and text2, return the length of their longest common subsequence. If there is no common subsequence, return 0.
+A subsequence of a string is a new string generated from the original string with some characters (can be none) deleted without changing the relative order of the remaining characters.
 
-Return the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1.
+For example, "ace" is a subsequence of "abcde".
+A common subsequence of two strings is a subsequence that is common to both strings.
 
-You may assume that you have an infinite number of each kind of coin.
+Input: text1 = "abcde", text2 = "ace" 
+Output: 3  
+Explanation: The longest common subsequence is "ace" and its length is 3.
+Constraints:
+
+1 <= text1.length, text2.length <= 1000
+text1 and text2 consist of only lowercase English characters.
 
 ## Algorithm
-1. Start and read the list of coin denominations and the target amount.
+1. Start and read two input strings text1 and text2.
 
-2.Initialize a DP array dp[] of size amount + 1, where dp[i] stores the minimum number of coins to make amount i.
+2.Create a 2D array dp[m+1][n+1], where m and n are the lengths of the strings.
 
-3.Set all values in dp[] to a large number (amount + 1) and set dp[0] = 0.
+3.For each character pair (i, j), compare text1[i-1] and text2[j-1].
 
-4.For each amount i from 1 to amount, check all coins:
-If coin <= i, update dp[i] = min(dp[i], dp[i - coin] + 1).
+4.If they match, set dp[i][j] = dp[i-1][j-1] + 1; else set dp[i][j] = max(dp[i-1][j], dp[i][j-1]).
 
-5.Return dp[amount] if it’s valid; otherwise, return -1 (not possible).
-  
+5.After filling the table, dp[m][n] gives the length of the Longest Common Subsequence.
+
+
 
 ## Program:
 ```
@@ -30,48 +38,41 @@ Developed by: SURYAMALAR V
 Register Number: 212223230224
 */
 
-import java.util.*;
+import java.util.Scanner;
 
 public class Solution {
-    public int coinChange(int[] coins, int amount) {
-        //ADD YOUR CODE HERE
-        int max=amount+1;
-        int[] dp =new int[amount+1];
-        Arrays.fill(dp,max);
-        dp[0]=0;
-        for(int i=1;i<=amount;i++) {
-            for(int coin : coins) {
-                if(coin<=i) {
-                    dp[i]=Math.min(dp[i],dp[i-coin]+1);
+    public int longestCommonSubsequence(String text1, String text2) {
+        int m = text1.length();
+        int n = text2.length();
+        int[][] dp = new int[m + 1][n + 1];
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                if (text1.charAt(i - 1) == text2.charAt(j - 1)) {
+                    dp[i][j] = dp[i - 1][j - 1] + 1;
+                } else {
+                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
                 }
             }
         }
-       return dp[amount]>amount?-1:dp[amount]; 
+        return dp[m][n];
     }
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        Solution solution = new Solution();
-        String coinsLine = scanner.nextLine(); 
-        String amountLine = scanner.nextLine();
-        coinsLine = coinsLine.replaceAll("[^0-9,]", ""); 
-        String[] coinsStr = coinsLine.split(",");
-        int[] coins = new int[coinsStr.length];
-        for (int i = 0; i < coinsStr.length; i++) {
-            coins[i] = Integer.parseInt(coinsStr[i]);
-        }
-        int amount = Integer.parseInt(amountLine.replaceAll("[^0-9]", ""));
-        int result = solution.coinChange(coins, amount);
-        System.out.println(result);
-
-        scanner.close();
+        Scanner sc = new Scanner(System.in);
+        Solution sol = new Solution();
+        String text1 = sc.nextLine().replaceAll("\"", "");
+        String text2 = sc.nextLine().replaceAll("\"", "");
+        int lcsLength = sol.longestCommonSubsequence(text1, text2);
+        System.out.println("Length of Longest Common Subsequence: " + lcsLength);
+        sc.close();
     }
 }
+
 ```
 
 ## Output:
 
-<img width="330" height="237" alt="image" src="https://github.com/user-attachments/assets/1f5a12a7-91cc-43c4-adef-77e96d3751ef" />
+<img width="844" height="245" alt="image" src="https://github.com/user-attachments/assets/62e92dc5-1f0e-43f7-bd5a-3c73a331617b" />
 
 
 ## Result:
